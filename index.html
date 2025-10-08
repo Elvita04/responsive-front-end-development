@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Service - Company</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff1744, #ff4569);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff1744;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #ff1744, #ff4569);
+            color: white !important;
+            padding: 0.7rem 1.8rem;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: #ffc4d0;
+            z-index: 2000;
+            padding: 2rem;
+            transform: translateX(-100%);
+            transition: transform 0.3s;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ff1744;
+        }
+
+        .mobile-menu-logo {
+            margin-bottom: 2rem;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-nav-links .icon {
+            width: 20px;
+        }
+
+        .mobile-menu .cta-btn {
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffc4d0 0%, #ffebf0 100%);
+            padding: 4rem 5%;
+            min-height: 500px;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .highlight {
+            color: #ff1744;
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+        }
+
+        .hero-text p {
+            margin: 1.5rem 0;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #ff1744;
+            padding: 0.7rem 1.8rem;
+            border-radius: 25px;
+            border: 2px solid #ff1744;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #ff1744;
+            color: white;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            display: block;
+        }
+
+        .rating-badge {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .rating-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 0.2rem;
+            margin: 0.5rem 0;
+            justify-content: center;
+        }
+
+        .star {
+            color: #ffc107;
+            font-size: 1.2rem;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .stats-badge {
+            position: absolute;
+            bottom: 10%;
+            right: 10%;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .grad-cap {
+            font-size: 2rem;
+        }
+
+        .stats-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stats-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .stats-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* What You Get Section */
+        .what-you-get {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: #ffe5ec;
+            color: #ff1744;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .section-title .highlight {
+            color: #ff1744;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .feature-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: #f5f5f5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero-image img {
+                margin: 0 auto;
+            }
+
+            .rating-badge {
+                position: static;
+                margin: 2rem auto;
+                width: fit-content;
+            }
+
+            .stats-badge {
+                position: static;
+                margin: 1rem auto;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                padding: 1rem 3%;
+            }
+
+            .hero {
+                padding: 2rem 3%;
+            }
+
+            .what-you-get {
+                padding: 3rem 3%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">◐</div>
+                <div class="logo-text">
+                    <span class="logo-title">COMPANY</span>
+                    <span class="logo-subtitle">business tagline</span>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Our Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><button class="cta-btn">Get A Quote</button></li>
+            </ul>
+
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-menu-close" onclick="toggleMenu()">✕</button>
+        
+        <div class="mobile-menu-logo logo">
+            <div class="logo-icon">◐</div>
+            <div class="logo-text">
+                <span class="logo-title">COMPANY</span>
+                <span class="logo-subtitle">business tagline</span>
+            </div>
+        </div>
+
+        <ul class="mobile-nav-links">
+            <li><a href="#home"><span class="icon">🏠</span> Home</a></li>
+            <li><a href="#about"><span class="icon">ℹ️</span> About Us</a></li>
+            <li><a href="#services"><span class="icon">⚙️</span> Our Services</a></li>
+            <li><a href="#pricing"><span class="icon">💰</span> Pricing</a></li>
+            <li><a href="#faq"><span class="icon">❓</span> FAQ</a></li>
+        </ul>
+
+        <button class="cta-btn">CONTACT US</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Your Resume<br>
+                    <span class="highlight">Deserves A Yes</span> Let's<br>
+                    Make It Happen
+                </h1>
+                <p>
+                    If Your Resume Isn't Getting Responses, It's Time For An Upgrade. 
+                    Get An ATS-Optimized Resume Crafted By HR Experts To Help You 
+                    Land More Interviews. Our Resumes Are Designed To Get Your Foot 
+                    In The Door And Place Your Name At The Top Of The Shortlist.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-outline">RESUME PACKAGES</a>
+                    <button class="cta-btn">CONTACT US</button>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <img src="C:\Users\hp\OneDrive\Desktop\Figma\figma.jpg" alt="Student with books">
+                
+                <div class="rating-badge">
+                    <div class="rating-number">4.9</div>
+                    <div class="rating-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <div class="rating-text">Instructor Rating</div>
+                </div>
+                
+                <div class="stats-badge">
+                    <div class="grad-cap">🎓</div>
+                    <div class="stats-text">
+                        <span class="stats-number">260+</span>
+                        <span class="stats-label">Verified Resume<br>Created</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Get Section -->
+    <section class="what-you-get" id="services">
+        <div class="section-header">
+            <span class="section-tag">What You Get</span>
+        </div>
+        
+        <h2 class="section-title">
+            You're Not Just <span class="highlight">Another Applicant</span> And Your<br>
+            Resume Shouldn't Look Like One
+        </h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>A Resume Format That Gets You Interviews</h3>
+                <p>Get a professionally written, keyword-optimized resume that lands in recruiter inboxes.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✉️</div>
+                <h3>A Cover Letter Style That Stands Out Strong</h3>
+                <p>Stand out with a cover letter that speaks directly to the role and reflects your strengths.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>A LinkedIn Profile That Works For You</h3>
+                <p>Attract the right eyes, start conversations, and show up in recruiter searches.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>An Interview Strategy That Builds Your Confidence</h3>
+                <p>Interview preparation with real HR professionals so you speak clearly confidently.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (!menu.contains(event.target) && !menuBtn.contains(event.target)) {
+                menu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
